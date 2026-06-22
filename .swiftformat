@@ -1,0 +1,14 @@
+# SwiftFormat configuration for lyrra-ios
+--swiftversion 6.2
+
+# Rules
+--enable isEmpty
+--enable wrapMultilineStatementBraces
+--self remove
+--importgrouping testable-bottom
+--commas inline
+--trimwhitespace always
+--semicolons never
+
+# Exclusions: generated and tooling output
+--exclude Derived,**/Derived,.build,**/.build,Tuist/.build,**/Tuist/.build

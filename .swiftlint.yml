@@ -1,0 +1,37 @@
+# SwiftLint configuration for lyrra-ios
+
+included:
+  - App
+  - Data
+  - Domain
+  - Feature
+  - Shared
+  - Tuist/ProjectDescriptionHelpers
+
+excluded:
+  - "**/Derived"
+  - Derived
+  - .build
+  - "**/.build"
+  - Tuist/.build
+
+# `sorted_imports` is intentionally NOT enabled: it conflicts with SwiftFormat's
+# `--importgrouping testable-bottom`, which keeps `@testable` imports last.
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - first_where
+
+identifier_name:
+  excluded:
+    - id
+
+# Manifests/helpers are declarative and can be long; keep them readable.
+line_length:
+  warning: 140
+  error: 200
+
+# The Module helper legitimately builds up to five targets in one factory.
+function_body_length:
+  warning: 80
+  error: 120

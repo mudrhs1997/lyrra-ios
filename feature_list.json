@@ -1,6 +1,6 @@
 {
   "project": "lyrra-ios",
-  "last_updated": "2026-06-22",
+  "last_updated": "2026-06-23",
   "rules": {
     "single_active_feature": true,
     "passing_requires_evidence": true,
@@ -19,14 +19,21 @@
       "area": "foundation",
       "title": "Bootstrap Tuist project foundation with Feature -> Domain <- Data vertical slice",
       "user_visible_behavior": "A developer can clone the repo and run ./init.sh to deterministically generate the Xcode workspace, build the lyrra app, run all tests, and pass formatting/lint checks, with no hand-maintained .xcodeproj/.xcworkspace in source control. The generated App launches a SwiftUI Home screen whose content is produced by a Domain use case backed by a Data repository, demonstrating Feature -> Domain <- Data wired at the App composition root.",
-      "status": "in_progress",
+      "status": "passing",
       "verification": [
         "Run ./init.sh from a clean checkout (mise install -> tuist generate -> build -> test -> swiftformat --lint . -> swiftlint --strict) — all checks pass.",
         "tuist generate produces a workspace with App, Shared/DesignSystem, Feature/Home, Domain, and Data targets.",
         "Launching the App shows a Home screen rendering content produced by the Domain use case via the Data repository (manual run, or a Home ViewModel test asserting the use case is invoked).",
         "git ls-files shows no tracked .xcodeproj/.xcworkspace (generated artifacts are gitignored)."
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-06-23: ./init.sh exits 0 — mise install (Tuist 4.59.2, SwiftFormat 0.59.1, SwiftLint 0.63.3) -> tuist generate (Lyrra.xcworkspace: App/lyrra + DesignSystem + Home + Domain + Data) -> tuist build (Build Succeeded) -> tuist test (Home 2, Data 2, Domain 1, DesignSystem 2 — all pass).",
+        "2026-06-23: Lead independently re-ran swiftformat --lint . (0/29 files require formatting) and swiftlint --strict (0 violations, 0 serious in 26 files) — both clean.",
+        "2026-06-23: Home ViewModel test Feature/Home/Tests/HomeViewModelTests.swift asserts the Domain use case is invoked (useCase.executeCallCount == 1 via LoadHomeContentUseCaseSpy) — proves Feature -> Domain <- Data is wired at the App composition root (App/Sources/CompositionRoot.swift).",
+        "2026-06-23: git check-ignore confirms .xcodeproj/.xcworkspace/Derived are gitignored; git status shows no generated artifacts tracked.",
+        "2026-06-23: Critic reviewer APPROVED (no blockers); architecture conformance verified — Feature/Home & Data depend only on DomainInterface, Domain has no upward/UI deps. 6 non-blocking nits recorded as follow-ups.",
+        "Issue: https://github.com/mudrhs1997/lyrra-ios/issues/1"
+      ],
       "notes": "Approach chosen in planning meeting; see .claude/meetings/foundation-001.md. Tuist beat XcodeGen and SPM-only because it natively delivers all three ARCHITECTURE.md requirements (declarative generation, shared module scaffolding templates, pinned reproducible tooling). Scope: scaffold + vertical slice. Lint: SwiftFormat + SwiftLint. Bundle prefix io.lyrra."
     }
   ]
